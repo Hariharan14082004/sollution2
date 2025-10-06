@@ -1,0 +1,27 @@
+def longestIncreasingPath(matrix):
+    if not matrix or not matrix[0]:
+        return 0
+
+    m, n = len(matrix), len(matrix[0])
+    dp = [[0] * n for _ in range(m)]
+
+    def dfs(i, j):
+        if dp[i][j] != 0:
+            return dp[i][j]
+        val = matrix[i][j]
+        best = 1
+        for x, y in [(1,0),(-1,0),(0,1),(0,-1)]:
+            ni, nj = i + x, j + y
+            if 0 <= ni < m and 0 <= nj < n and matrix[ni][nj] > val:
+                best = max(best, 1 + dfs(ni, nj))
+        dp[i][j] = best
+        return best
+
+    ans = 0
+    for i in range(m):
+        for j in range(n):
+            ans = max(ans, dfs(i, j))
+    return ans
+
+matrix = [[9,9,4],[6,6,8],[2,1,1]]
+print(longestIncreasingPath(matrix))
